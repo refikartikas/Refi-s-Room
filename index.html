@@ -6142,16 +6142,6 @@
                 ${[0, 1, 2, 3, 4, 5].map(n => `<option value="${n}" ${(item?.rating || 0) === n ? 'selected' : ''}>${n === 0 ? 'Belum dinilai' : n + ' Bintang'}</option>`).join('')}
               </select>
             </div>
-            <div class="grid grid-cols-2 gap-3">
-              <div>
-                <label class="block text-xs font-semibold text-ink mb-1">Latitude (opsional)</label>
-                <input type="number" step="any" name="lat" value="${presetCoords?.lat ?? item?.lat ?? ''}" placeholder="-6.9175" class="w-full px-3 py-2 rounded-xl bg-porcelain border border-line text-xs">
-              </div>
-              <div>
-                <label class="block text-xs font-semibold text-ink mb-1">Longitude (opsional)</label>
-                <input type="number" step="any" name="lng" value="${presetCoords?.lng ?? item?.lng ?? ''}" placeholder="107.6191" class="w-full px-3 py-2 rounded-xl bg-porcelain border border-line text-xs">
-              </div>
-            </div>
             <div>
               <label class="block text-xs font-semibold text-ink mb-1">Catatan</label>
               <textarea name="note" rows="2" class="w-full px-3 py-2 rounded-xl bg-porcelain border border-line text-sm">${escapeHtml(item?.note || '')}</textarea>
@@ -6174,8 +6164,6 @@
               place: fd.get('place').toString().trim(),
               price: Number(fd.get('price')) || 0,
               rating: Number(fd.get('rating')) || 0,
-              lat: fd.get('lat').toString().trim() ? Number(fd.get('lat')) : null,
-              lng: fd.get('lng').toString().trim() ? Number(fd.get('lng')) : null,
               note: fd.get('note').toString().trim()
             };
             if (!payload.name) return;
@@ -6237,6 +6225,16 @@
                 </select>
               </div>
             </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-ink mb-1">Latitude (opsional)</label>
+                <input type="number" step="any" name="lat" value="${presetCoords?.lat ?? item?.lat ?? ''}" placeholder="-6.9175" class="w-full px-3 py-2 rounded-xl bg-porcelain border border-line text-xs">
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-ink mb-1">Longitude (opsional)</label>
+                <input type="number" step="any" name="lng" value="${presetCoords?.lng ?? item?.lng ?? ''}" placeholder="107.6191" class="w-full px-3 py-2 rounded-xl bg-porcelain border border-line text-xs">
+              </div>
+            </div>
             <div>
               <label class="block text-xs font-semibold text-ink mb-1">Catatan</label>
               <textarea name="note" rows="2" class="w-full px-3 py-2 rounded-xl bg-porcelain border border-line text-sm">${escapeHtml(item?.note || '')}</textarea>
@@ -6258,6 +6256,8 @@
               date: fd.get('date').toString(),
               area: fd.get('area').toString().trim(),
               rating: Number(fd.get('rating')) || 0,
+              lat: fd.get('lat')?.toString().trim() ? Number(fd.get('lat')) : null,
+              lng: fd.get('lng')?.toString().trim() ? Number(fd.get('lng')) : null,
               note: fd.get('note').toString().trim()
             };
             if (!payload.name) return;
